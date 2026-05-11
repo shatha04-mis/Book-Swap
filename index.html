@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Swap</title>
+  <link rel="icon" href="./images/logo2.png">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <img src="./images/logo2.png" width="120" height="auto">
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#books">Books</a>
+        <a href="#feedback">Feedback</a>
+      </nav>
+    </div>
+
+    <div class="navbar-right">
+      <input id="searchInput" onkeyup="searchBooks()" placeholder="Search books...">
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <button class="add-btn" onclick="openAdd()">+ Add Book</button>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#books" onclick="closeMenu()">Books</a>
+    <a href="#feedback" onclick="closeMenu()">Feedback</a>
+    <button onclick="openAdd(); closeMenu()">+ Add Book</button>
+  </div>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="home-content">
+      <div class="home-text">
+        <h1>Welcome to Book Swap Platform!</h1>
+        <p>Buy, Sell, and Exchange books easily with other students</p>
+        <a href="#books" class="btn">Explore Books</a>
+      </div>
+      <div class="home-image">
+        <img src="./images/landing.png" alt="Books Image">
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section id="books">
+    <h2 style="text-align:center; font-size:clamp(28px, 5vw, 50px);">(Available Books)</h2>
+    <div class="grid" id="grid">
+      <script>
+        const books = [
+          ["Operations Reseach ch.8", "2.0JD$", "Ahmad", "0791523651", "./images/threee.jpg"],
+          ["Accounting(1)", "Exchange", "Sara", "0792222222", "./images/twelve.jpg"],
+          ["Digital Marketing", "1.50JD$", "Omar", "0793333333", "./images/eleven.jpg"],
+          ["Microeconomics", "2.5JD$", "Lina", "0794444444", "./images/ten.jpg"],
+          ["Accounting(1) ch.5", "Exchange", "Ali", "0795555555", "./images/seven.jpg"],
+          ["Microeconomics ch.21", "1.00JD$", "Khaled", "0796666666", "./images/sex.jpg"],
+          ["Organizational Behavior", "1.50JD$", "Noor", "0797777777", "./images/four.jpg"],
+          ["TQM chapter(1)", "Exchange", "Hassan", "0798888888", "./images/five.jpg"],
+          ["Operation Management", "3.00JD$", "Maya", "0799999999", "./images/three.jpg"],
+          ["Management Information System(MIS)", "2.00JD$", "Yousef", "0791212121", "./images/two.jpg"],
+          ["Operations Reseach ch.1", "Exchange", "Sara", "0791313131", "./images/one.jpg"],
+          ["Computer Skills(Excel)", "1.50JD$", "Ahmad", "0791414141", "./images/twoo.jpg"],
+          ["Market Basket Analysis", "2.00JD$", "Omar", "0791515151", "./images/onee.jpg"],
+          ["Investment Management", "2.50JD$", "Ali", "0791616161", "./images/Media (17).jpg"],
+          ["Principles of Marketing", "1.50JD$", "Lina", "0791717171", "./images/Media (16).jpg"],
+          ["Business Communications", "Exchange", "Khaled", "0791818181", "./images/Media (18).jpg"],
+          ["International Financial Manegement", ".80JD$", "Noor", "0791919191", "./images/Media (19).jpg"],
+          ["Financial Markets and Institutions", "2.50JD$", "Hassan", "0792020202", "./images/Media (20).jpg"],
+          ["Investment Portfolio", "3.00JD$", "Maya", "0792121212", "./images/Media (21).jpg"],
+          ["Microeconomics ch.21", "1.00JD$", "Khaled", "0796666666", "./images/sex.jpg"],
+        ];
+        for (let i = 0; i < books.length; i++) {
+          document.write(`
+            <div class="card" onclick="viewBook('${books[i][0]}','${books[i][1]}','${books[i][2]}','${books[i][3]}','${books[i][4]}')">
+              <img src="${books[i][4]}">
+              <h3>${books[i][0]}</h3>
+              <p class="type">${books[i][1]}</p>
+            </div>
+          `);
+        }
+
+        function sendFeedback() {
+          let name = document.getElementById("fbName").value;
+          let msg = document.getElementById("fbMsg").value;
+          if (name == "" || msg == "") {
+            alert("All fields are required. Please fill them in.");
+            return;
+          }
+          document.getElementById("fbName").value = "";
+          document.getElementById("fbMsg").value = "";
+          let msgBox = document.getElementById("msg");
+          msgBox.style.display = "block";
+          setTimeout(() => { msgBox.style.display = "none"; }, 2000);
+        }
+
+        function openAdd() {
+          document.getElementById("addPopup").style.display = "block";
+        }
+
+        function closeAdd() {
+          document.getElementById("addPopup").style.display = "none";
+        }
+
+        function searchBooks() {
+          let input = document.getElementById("searchInput").value.toLowerCase();
+          let cards = document.getElementsByClassName("card");
+          document.getElementById("books").scrollIntoView({ behavior: "smooth" });
+          for (let i = 0; i < cards.length; i++) {
+            let text = cards[i].innerText.toLowerCase();
+            if (input === "") {
+              cards[i].style.display = "block";
+            } else if (text.includes(input)) {
+              cards[i].style.display = "block";
+            } else {
+              cards[i].style.display = "none";
+            }
+          }
+        }
+      </script>
+    </div>
+  </section>
+
+  <!-- VIEW POPUP -->
+  <div class="popup" id="popup">
+    <div class="popup-box">
+      <span class="close" onclick="closeView()">X</span>
+      <img id="popupImg">
+      <h2 id="name"></h2>
+      <p id="price"></p>
+      <p id="publisher"></p>
+      <p id="phone"></p>
+    </div>
+  </div>
+
+  <script>
+    function viewBook(n, p, pub, ph, img) {
+      document.getElementById("popup").style.display = "block";
+      document.getElementById("name").innerText = n;
+      document.getElementById("price").innerText = "Type: " + p;
+      document.getElementById("publisher").innerText = "Publisher: " + pub;
+      document.getElementById("phone").innerText = "Contact: " + ph;
+      document.getElementById("popupImg").src = img;
+    }
+
+    function closeView() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    function addBook() {
+      let person = document.getElementById("pname").value;
+      let name = document.getElementById("bname").value;
+      let contact = document.getElementById("contact").value;
+      let type = document.getElementById("type").value;
+      let file = document.getElementById("imgFile").files[0];
+      if (person == "" || name == "" || contact == "" || !file) {
+        alert("All fields are required. Please fill them in.");
+        return;
+      }
+      let reader = new FileReader();
+      reader.onload = function (e) {
+        let imgSrc = e.target.result;
+        let icon = (type == "Sell") ? "💰 For Sale" : "🔄 Exchange";
+        let div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <img src="${imgSrc}">
+          <h3>${name}</h3>
+          <p style="color:#93c5fd;">${person}</p>
+          <p class="type">${icon}</p>
+        `;
+        div.onclick = function () {
+          alert("Name: " + person + "\nBook: " + name + "\nContact: " + contact + "\nType: " + type);
+        }
+        document.getElementById("grid").prepend(div);
+        closeAdd();
+      }
+      reader.readAsDataURL(file);
+    }
+
+    function togglePrice() {
+      let type = document.getElementById("type").value;
+      let priceField = document.getElementById("priceField");
+      priceField.style.display = (type === "Sell") ? "block" : "none";
+      if (type !== "Sell") priceField.value = "";
+    }
+
+    function toggleMenu() {
+      let menu = document.getElementById("mobileMenu");
+      let hamburger = document.getElementById("hamburger");
+      menu.classList.toggle("open");
+      hamburger.classList.toggle("active");
+    }
+
+    function closeMenu() {
+      document.getElementById("mobileMenu").classList.remove("open");
+      document.getElementById("hamburger").classList.remove("active");
+    }
+
+    // Close mobile menu when clicking outside
+    document.addEventListener("click", function (e) {
+      let menu = document.getElementById("mobileMenu");
+      let hamburger = document.getElementById("hamburger");
+      if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+        menu.classList.remove("open");
+        hamburger.classList.remove("active");
+      }
+    });
+  </script>
+
+  <!-- FEEDBACK SECTION -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <p>We would love to hear your opinion</p>
+    <div class="feedback-form">
+      <input type="text" id="fbName" placeholder="Your Name">
+      <textarea id="fbMsg" placeholder="Your Feedback"></textarea>
+      <button onclick="sendFeedback()">Send Feedback</button>
+    </div>
+    <div id="feedbackList"></div>
+    <div id="msg" style="display:none; margin-top:20px; color:#22c55e; font-weight:bold;">
+      ✔ Feedback sent successfully
+    </div>
+  </section>
+
+  <!-- ADD BOOK POPUP -->
+  <div id="addPopup" class="add-popup-overlay">
+    <div class="add-popup-box">
+      <h2>Add Book</h2>
+      <input id="pname" placeholder="Your Name">
+      <input id="bname" placeholder="Book Name">
+      <input id="contact" placeholder="Phone / WhatsApp">
+      <select id="type" onchange="togglePrice()">
+        <option value="Sell">For Sale 💰</option>
+        <option value="Exchange">For Exchange 🔄</option>
+      </select>
+      <input id="priceField" placeholder="Price ($) — leave empty if exchange">
+      <input id="imgFile" type="file" accept="image/*" class="file-input">
+      <button class="publish-btn" onclick="addBook()">Publish Book</button>
+      <button class="close-btn" onclick="closeAdd()">Close</button>
+    </div>
+  </div>
+
+</body>
+
+</html>
